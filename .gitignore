@@ -1,0 +1,6 @@
+# Virtual Environments
+medical_image_analysis_venv/
+venv/
+env/
+.venv/
+ENV/
