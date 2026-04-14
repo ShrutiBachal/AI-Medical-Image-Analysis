@@ -3,6 +3,51 @@ import cv2
 import numpy as np
 from tqdm import tqdm
 
+from tensorflow.keras.preprocessing.image import ImageDataGenerator
+
+def get_data_generators(train_dir, test_dir, batch_size=32, img_size=224):
+    """
+    Creates data generators with an internal 20% validation split.
+    """
+    # Initialize generator with normalization and 20% split
+    train_datagen = ImageDataGenerator(
+        rescale=1./255, 
+        rotation_range=20, 
+        horizontal_flip=True,
+        validation_split=0.2  # 20% of training data will be used for validation
+    )
+    
+    test_datagen = ImageDataGenerator(rescale=1./255)
+
+    # Training Generator
+    train_generator = train_datagen.flow_from_directory(
+        train_dir,
+        target_size=(img_size, img_size),
+        batch_size=batch_size,
+        class_mode='binary',
+        subset='training'  # Uses 80%
+    )
+
+    # Validation Generator (from the SAME folder)
+    val_generator = train_datagen.flow_from_directory(
+        train_dir,
+        target_size=(img_size, img_size),
+        batch_size=batch_size,
+        class_mode='binary',
+        subset='validation'  # Uses 20%
+    )
+
+    # Test Generator
+    test_generator = test_datagen.flow_from_directory(
+        test_dir,
+        target_size=(img_size, img_size),
+        batch_size=batch_size,
+        class_mode='binary',
+        shuffle=False
+    )
+
+    return train_generator, val_generator, test_generator
+
 def preprocess_images(input_dir, output_dir, img_size=224):
     """
     Reads images, resizes them, and saves to the output directory.
