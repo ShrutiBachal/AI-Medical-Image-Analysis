@@ -4,6 +4,8 @@ from src.predict import predict_image
 from src.gradcam import generate_gradcam
 from tensorflow.keras.models import load_model
 
+from src.evaluate import evaluate_model
+
 def main():
     # Define paths
     train_dir = os.path.join("data/processed", "train")
@@ -16,24 +18,27 @@ def main():
 
     print("--- Starting AI Medical Image Analysis Pipeline ---")
     
-    # Train the model
-    # Note: We now split the 'train' folder internally for validation (20%)
-    model = train_model(train_dir, test_dir)
+    # 1. Train the model and get the test generator
+    model, test_gen = train_model(train_dir, test_dir)
+
+    # 2. Evaluate the model (Confusion Matrix)
+    print("\n--- Evaluating Model ---")
+    evaluate_model(model, test_gen)
 
     print("\n✅ Pipeline complete! Model saved in models/ and plots in outputs/plots/")
 
-    # Predict on sample image
+    # 3. Predict on sample image
     sample_img = "data/raw/test/NORMAL/IM-0001-0001.jpeg"
     if os.path.exists(sample_img):
-        predict_image(sample_img)
+        print("\n--- Running Sample Prediction ---")
+        predict_image(sample_img, model=model)
     else:
         print(f"Warning: Sample image not found at {sample_img}")
 
-    # Load model for Grad-CAM
-    model = load_model("models/mobilenet_model.h5")
-
-    # Generate heatmap
+    # 4. Generate Grad-CAM heatmap
+    print("\n--- Generating Grad-CAM Heatmap ---")
     generate_gradcam(model, sample_img)
+
 
 if __name__ == "__main__":
     main()

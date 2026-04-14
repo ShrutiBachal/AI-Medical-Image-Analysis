@@ -1,0 +1,126 @@
+# 🏗️ System Architecture
+
+---
+
+## 📌 Overview
+
+The AI Medical Image Analysis System follows a structured pipeline that processes input images and generates predictions with visual explanations.
+
+---
+
+## 🔄 Pipeline Flow
+
+```
+Input Image
+     ↓
+Preprocessing (Resize + Normalize)
+     ↓
+Feature Extraction (MobileNetV2)
+     ↓
+Classification (Dense Layers)
+     ↓
+Prediction (Normal / Pneumonia)
+     ↓
+Grad-CAM Visualization
+     ↓
+Final Diagnosis Output
+```
+
+---
+
+## 🧩 Components
+
+### 1. Data Preprocessing
+- Resize images to 224x224
+- Normalize pixel values to [0, 1]
+- Data augmentation for training
+
+### 2. Feature Extraction
+- MobileNetV2 base model
+- Pre-trained on ImageNet
+- Transfer learning approach
+
+### 3. Classification Head
+- Global Average Pooling
+- Dense layers with ReLU activation
+- Sigmoid output for binary classification
+
+### 4. Grad-CAM
+- Heatmap generation
+- Visualizes important regions
+- Improves model interpretability
+
+---
+
+## 📊 Data Flow
+
+```
+Train Data → Preprocessing → Model Training → Save Model
+Test Data  → Preprocessing → Model Prediction → Evaluation
+Sample Image → Grad-CAM → Heatmap Generation
+```
+
+---
+
+## 🛠️ Technology Stack
+
+- **Python** - Programming language
+- **TensorFlow/Keras** - Deep learning framework
+- **OpenCV** - Image processing
+- **NumPy** - Numerical operations
+- **Matplotlib** - Visualization
+
+---
+
+## 🎯 Key Processes
+
+1. **Transfer Learning** - Reusing MobileNetV2 features
+2. **Binary Classification** - Normal vs Pneumonia
+3. **Evaluation** - Accuracy, confusion matrix
+4. **Visualization** - Heatmaps for explainability
+
+---
+
+## 📸 Output Generation
+
+The system generates:
+- Accuracy graphs
+- Confusion matrix
+- Prediction outputs
+- Grad-CAM heatmaps
+
+---
+
+## 💡 Benefits
+
+- ✅ Fast diagnosis
+- ✅ Improved accuracy
+- ✅ Visual explanations
+- ✅ Modular architecture
+- ✅ Easy to extend
+
+---
+
+## 🚀 Scalability
+
+The architecture supports:
+- Multi-class classification
+- Integration with web applications
+- Cloud deployment
+- Real-time processing
+
+---
+
+## 📝 Documentation
+
+For detailed information:
+- [Project Overview](project_overview.md)
+- [Implementation Details](implementation_details.md)
+- [Evaluation Results](evaluation_results.md)
+- [User Guide](user_guide.md)
+
+---
+
+## ⭐ Conclusion
+
+This architecture provides a robust foundation for medical image analysis applications, combining deep learning with explainable AI techniques.

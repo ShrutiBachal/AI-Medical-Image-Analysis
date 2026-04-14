@@ -27,4 +27,4 @@ def train_model(train_dir, test_dir):
     plt.savefig("outputs/plots/accuracy.png")
     plt.show()
 
-    return model
+    return model, test_gen
