@@ -85,7 +85,6 @@ This system reflects real-world applications in:
 
 ## 🏗️ Architecture
 
-```
 ![Architecture](images/architecture.png)
 ```
 
@@ -156,10 +155,6 @@ python main.py
 ---
 
 ## 📸 Screenshots
-
-### 🔹 Dataset Samples
-
-![Dataset Samples](images/dataset_samples.png)
 
 ### 🔹 Training Graph
 
